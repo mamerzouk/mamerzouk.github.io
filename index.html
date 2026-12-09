@@ -55,7 +55,7 @@
     <section id="research">
         <h2>Research</h2>
         <hr>
-        <p>We specify what we want from a language model through examples, while the properties themselves must hold far beyond them. I am interested in <b>AI alignment</b> that operates on a model's internal representations, shaping abstract dispositions rather than enumerating desired outputs, so that behavior follows from what a model is rather than from what it has been told to do. This motivates a parallel interest in <b>AI introspection</b>: what models encode about their own state, their plans, and the process of producing their own outputs, and whether those internal signals can be read out faithfully enough to support oversight. The same question underlies honesty and deception, where what matters is whether a model's stated reasoning reflects the computation that actually produced it, and whether its representations can expose a divergence that the output alone would hide. I come from a cybersecurity background: my PhD thesis was on adversarial attacks and defenses for AI-based network intrusion detection systems.</p>
+        <p>I work on <b>AI alignment</b> and <b>monitoring</b>. Rather than trusting what a language model says, I monitor what it represents internally, using mechanistic interpretability tools such as linear probes and steering vectors to read out its state and plans, detect when its behavior diverges from what it reports, and shape its dispositions directly. I come from a cybersecurity background: my PhD thesis was on adversarial attacks and defenses for AI-based network intrusion detection systems.</p>
     </section>
 
     <section id="papers">
@@ -73,6 +73,18 @@
             <details>
                 <summary>Abstract</summary>
                 <p>Large language models generate one token at a time, yet their responses show remarkably consistent length structure: step-by-step solutions converge in predictable token counts, retrievals stop after a few sentences, retractions extend responses by measurable amounts. We ask whether the model carries an internal estimate of how much response remains. Training minimal-capacity linear probes on frozen hidden states of three open-weight 7-8B models across seven completion-style datasets, we find three converging pieces of evidence. First, total response length is linearly decodable from the prompt's last hidden state alone, before any output is emitted. Second, probe directions trained on natural-language datasets transfer broadly, including to controlled synthetic completions never seen in training, outperforming a statistical baseline; the converse direction generally fails, and this asymmetry is itself informative. Third, on curated high-loss completions, the probe's per-position estimate shifts upward at the moment the model retracts and restarts a partial solution, a directional behavior no position-only predictor can reproduce (qualitative, not aggregate). We frame this as approximate estimation of remaining generation length, distinct from exact-counting impossibility results for transformers, and interpret it as evidence that LLMs maintain a plan-like internal representation of output length (decodable, not necessarily used causally).</p>
+            </details>
+        </div>
+        <div class="paper">
+            <div class="paper-title">Token Tells: Prompt Tokens That Copy a Steering Vector Need Its Direction</div>
+            <div class="paper-authors">Aniket Ghosh, <u>Mohamed Amine Merzouk</u>, Adam Oberman</div>
+            <div class="paper-publication">Preprint (2026)</div>
+            <ul>
+                <li><a target="_blank" href="https://arxiv.org/abs/2611.36832">[Paper]</a></li>
+            </ul>
+            <details>
+                <summary>Abstract</summary>
+                <p>We introduce token steering, a search for a few prompt tokens (a slot) that make an unmodified language model behave like a modified one, and a route test, which removes the modification's direction from the model and rescores the slot. On gemma-2b-it, Llama-3-8B-Instruct and Yi-6B-Chat, three searched tokens make the model refuse harmless requests, and removing the refusal direction takes all 62 slots we judged to 0.004 or less on a harm-grounded judge, while removing a random direction does not. Plain instructions depend on the direction only partly: on Llama-3-8B-Instruct, instructions that state a harm reason keep most of their harm-grounded refusal without it. Slots that imitate a Spanish SAE feature, a Spanish steering vector, function vectors, a French backdoor and an evil persona vector also need their direction, and for all but the persona plain instructions need it too. Refusal moves between models through text alone: slots searched against a steered model's saved replies teach it across model families, and slots pasted unchanged into other models, one of them ten times larger, act through the receiving model's own refusal direction and, where they transfer, give more harm-grounded refusal than a plain instruction to refuse. Given examples of a backdoor firing, the word that independent searches share is a true trigger word for eight of twelve backdoors, and searching against refusal metrics shows what they miscount: a harm-grounded judge reads 0.806 on declines of material that a slot injects, where hand labels give 0.442.</p>
             </details>
         </div>
         <div class="paper">
