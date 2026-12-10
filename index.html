@@ -76,6 +76,18 @@
             </details>
         </div>
         <div class="paper">
+            <div class="paper-title">What the logit lens shows about continuous thoughts, and what it misses</div>
+            <div class="paper-authors"><u>Mohamed Amine Merzouk</u>, Adam Oberman</div>
+            <div class="paper-publication">Preprint (2026)</div>
+            <ul>
+                <li><a target="_blank" href="Merzouk_Oberman_2026_What_the_logit_lens_shows_about_continuous_thoughts_and_what_it_misses.pdf">[Paper]</a></li>
+            </ul>
+            <details>
+                <summary>Abstract</summary>
+                <p>Latent reasoning models such as Coconut, CODI and SIM-CoT reason in continuous hidden states instead of text, so overseeing their reasoning depends on tools that decode those states. A logit lens often decodes these thoughts as the numbers of a worked solution, but a readout shows what is available at a position, not what the model uses. We ask whether the number the lens reads is the one the answer is computed from, and whether the model carries it along the directions the lens reads. We transplant thoughts between two-step arithmetic problems in ten public checkpoints, from GPT-2 to Llama 3.1 8B, and in six retrained ones, and score whether the recipient applies its own next step to the transplanted number. The thoughts at the indices the lens reads carry a number to the answer, and where the lens and the annotated solution name different numbers, the answers a transplant moves mostly go to the lens’s. With the other thoughts kept, the public GPT-2 checkpoints need these thoughts; the Llama checkpoints use the number but can often answer without it. The lens’s directions are not needed to carry the number: removing them from a transplanted thought costs little in CODI GPT-2, Coconut GPT-2 and their retrained seeds. They are enough only at a larger scale: exchanged at the size at which two problems differ, they change what the lens reads far more often than they bring the answer to the new number. In Coconut GPT-2, thoughts whose top lens token is a separator carry the next operation. A lens readout can thus identify the value a thought holds, but the model does not need the lens’s directions to carry it, and an empty top-1 readout does not mean an empty thought.</p>
+            </details>
+        </div>
+        <div class="paper">
             <div class="paper-title">Token Tells: Prompt Tokens That Copy a Steering Vector Need Its Direction</div>
             <div class="paper-authors">Aniket Ghosh, <u>Mohamed Amine Merzouk</u>, Adam Oberman</div>
             <div class="paper-publication">Preprint (2026)</div>
