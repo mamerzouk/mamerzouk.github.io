@@ -208,15 +208,17 @@ links {
     margin: 6px 0 4px;
 }
 
-.responsive-image {
-  display: none;
-}
-
-/* Show the image only on wider screens */
-@media (min-width: 550px) {
-  .responsive-image {
-    display: block;
-  }
+/* On narrow screens, stack the photo above the text instead of beside it */
+@media (max-width: 549px) {
+    header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .avatar {
+        width: 170px;
+        height: 170px;
+        margin: 0 auto 20px;
+    }
 }
 
 /* Profile buttons with one-color logos (Simple Icons, CC0) */
